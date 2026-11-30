@@ -28,6 +28,7 @@ export function Header() {
           </Link>
           <nav aria-label="Main" className="nav">
             <Link href="/#services">Services</Link>
+            <Link href="/videos">Videos</Link>
             <Link href="/#doctor">Doctor</Link>
             <Link href="/#location">Location</Link>
             <Link href="/#faq">FAQ</Link>

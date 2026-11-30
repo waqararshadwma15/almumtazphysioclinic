@@ -1,5 +1,6 @@
 import { SITE_URL, clinic, services, serviceUrl } from "@/lib/site";
 import { homeFaqs } from "@/lib/faq";
+import { videoDetails, videoUrl } from "@/lib/videos";
 
 // /llms.txt: a plain-text summary of the clinic for AI assistants and answer
 // engines (https://llmstxt.org). Built from lib/site.ts so it never drifts.
@@ -9,6 +10,9 @@ export function GET() {
   const body = `# ${clinic.name}
 
 > ${clinic.tagline} clinic inside Al Mumtaz Hospital, ${clinic.address.street}, ${clinic.address.area}, ${clinic.address.city}, Pakistan. Led by ${clinic.doctor.name}, ${clinic.doctor.title}. Open daily, 11 AM to 9 PM. Appointments on WhatsApp or phone: ${clinic.phoneDisplay} (${clinic.phoneIntl}).
+
+Every page on this site is also available as Markdown with the same content; the full list is at ${SITE_URL}/sitemap.md.
+For a specific condition, read its Markdown page, for example ${SITE_URL}/services/back-pain.md, which answers where, when and how to book.
 
 ## Key facts
 - Name: ${clinic.name}
@@ -23,10 +27,13 @@ export function GET() {
 - TikTok: ${clinic.tiktok}
 - Website: ${SITE_URL}/
 - Fees: not published; ask on WhatsApp
-- Languages: English (${SITE_URL}/) and Urdu (${SITE_URL}/ur)
+- Languages: English (${SITE_URL}/, Markdown ${SITE_URL}/index.md) and Urdu (${SITE_URL}/ur, Markdown ${SITE_URL}/ur.md)
 
 ## Services
-${services.map((s) => `- [${s.heading}](${SITE_URL}${serviceUrl(s)}): ${s.summary}`).join("\n")}
+${services.map((s) => `- [${s.heading}](${SITE_URL}${serviceUrl(s)}.md): ${s.summary}`).join("\n")}
+
+## Urdu health-tip videos (with transcripts)
+${videoDetails.map((v) => `- [${v.en}](${SITE_URL}${videoUrl(v)}.md): ${v.description}`).join("\n")}
 
 ## FAQ
 ${homeFaqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}

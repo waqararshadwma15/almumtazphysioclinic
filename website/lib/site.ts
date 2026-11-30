@@ -7,6 +7,10 @@
 // URLs, sitemap, robots, llms.txt, Open Graph and all schema use this value.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://almumtazphysio.vercel.app").replace(/\/$/, "");
 
+// Date the site content last changed (YYYY-MM-DD). Used for sitemap <lastmod>.
+// Bump it whenever page text, services or clinic details change.
+export const LAST_UPDATED = "2026-11-30";
+
 export const clinic = {
   name: "Al Mumtaz Physiotherapy Clinic",
   shortName: "Al Mumtaz Physio",

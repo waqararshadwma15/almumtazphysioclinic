@@ -214,6 +214,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
             />
             <p className="video-more reveal">
               <a className="btn btn-outline" href={clinic.tiktok} target="_blank" rel="noopener"><TikTokIcon /> {t.videosMore}</a>
+              {!ur && <> <a className="btn btn-outline" href="/videos">All videos with transcripts</a></>}
             </p>
           </div>
         </section>

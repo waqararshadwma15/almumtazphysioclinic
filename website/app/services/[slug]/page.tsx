@@ -6,6 +6,7 @@ import { Header, Footer, WaButton, FaqList } from "@/components/Chrome";
 import { clinic, services, serviceBySlug, serviceUrl, telLink, mapsLink } from "@/lib/site";
 import { serviceFaqs } from "@/lib/faq";
 import { serviceGraph, ldJson } from "@/lib/schema";
+import { videosForService, videoUrl } from "@/lib/videos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,6 +39,7 @@ export default async function ServicePage({ params }: Props) {
   if (!s) notFound();
   const faqs = serviceFaqs(s);
   const others = services.filter((o) => o.slug !== s.slug);
+  const vids = videosForService(s.slug);
 
   return (
     <>
@@ -99,6 +101,19 @@ export default async function ServicePage({ params }: Props) {
             <FaqList faqs={faqs} />
           </div>
         </section>
+
+        {vids.length > 0 && (
+          <section className="section">
+            <div className="wrap">
+              <h2>Related Urdu {vids.length > 1 ? "videos" : "video"}</h2>
+              <ul className="svc-links">
+                {vids.map((v) => (
+                  <li key={v.id}><Link href={videoUrl(v)}>{v.en}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className="section">
           <div className="wrap">

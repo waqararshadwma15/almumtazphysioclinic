@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import HomeView from "@/components/HomeView";
 import { clinic } from "@/lib/site";
+import { urduGraph, ldJson } from "@/lib/schema";
 
 // Jameel Noori Nastaleeq, cut down to only the glyphs this page uses (~70 KB instead of 10 MB).
 // Rebuild with tools/urdu_font.py whenever the Urdu text changes.
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
 export default function UrduHome() {
   return (
     <div className={nastaliq.variable}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(urduGraph(title, description)) }} />
       <HomeView lang="ur" />
     </div>
   );
