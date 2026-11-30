@@ -263,3 +263,21 @@ html.modal-open { overflow: hidden; }
   .vm-prev, .vm-next { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); translate: none; }
   .vm-body video { height: min(76dvh, calc((100vw - 32px) * 16 / 9)); }
 }
+
+/* Video watch pages (/videos, /videos/<slug>) */
+.watch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (min-width: 860px) { .watch { grid-template-columns: minmax(260px, 360px) 1fr; } }
+.watch-video { width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; display: block; margin-inline: auto; }
+.transcript { padding-inline-start: 1.2em; display: grid; gap: 10px; margin: 12px 0 20px; }
+.transcript p { margin: 0; }
+.tr-ur { font-family: var(--font-urdu, "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif); font-size: 1.15em; line-height: 2; }
+.tr-roman { color: var(--muted, #4a6670); }
+.watch-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.watch-item { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; padding: 10px; border-radius: 14px; border: 1px solid rgba(127,127,127,.25); }
+.watch-item img { width: 72px; height: 128px; object-fit: cover; border-radius: 10px; flex: none; }
+.watch-item strong { display: block; margin-bottom: 4px; }
+.watch-item .muted { font-size: .9em; }
+.watch-desc { font-size: 1.1rem; margin: 0 0 18px; }
+.watch h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+.svc-hero [lang="ur"] { font-size: 1.25rem; }
+.watch > * { min-width: 0; }

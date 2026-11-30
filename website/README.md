@@ -24,11 +24,13 @@ npm run build && npm start
 ## Where things are
 - `lib/site.ts` – all clinic details (name, phone, WhatsApp, address, hours, services). Edit here only.
 - `app/page.tsx` – the page sections. `app/globals.css` – styles and brand colours.
-- `app/layout.tsx` – SEO metadata. `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`.
+- `app/layout.tsx` – SEO metadata. `app/sitemap.xml/route.ts` (with video entries), `app/robots.txt/route.ts`, `app/manifest.ts`. Bump `LAST_UPDATED` in `lib/site.ts` when content changes (sitemap `lastmod`).
 - `lib/schema.ts` – all JSON-LD (clinic, doctor, website, FAQ, service pages, breadcrumbs).
 - `lib/faq.ts` – FAQ questions and answers (homepage and per service). Shown on the page and in FAQ schema.
 - `app/services/[slug]/page.tsx` – one page per service (12), generated from `services` in `lib/site.ts`.
 - `app/llms.txt/route.ts` – `/llms.txt` summary for AI assistants, generated from `lib/site.ts`.
+- `lib/videos.ts` + `app/videos/` – `/videos` and one watch page per reel (transcript, VideoObject schema). Add a reel: list it in `videos` (lib/site.ts), add its details here, put `<id>.mp4` and `<id>.webp` in `public/videos`.
+- `lib/markdown.ts` + `app/md/` – Markdown copy of every page (`/index.md`, `/ur.md`, `/services/<slug>.md`, `/videos/<slug>.md`) and the map `/sitemap.md`; URLs mapped in `next.config.ts`. Built from the same data, so no separate editing.
 
 ## Site address (one setting)
 `SITE_URL` in `lib/site.ts` drives canonical URLs, sitemap, robots, llms.txt, Open Graph and schema.

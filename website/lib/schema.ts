@@ -1,5 +1,6 @@
 import { SITE_URL, clinic, services, serviceUrl, mapsLink, type Service } from "@/lib/site";
 import type { Faq } from "@/lib/faq";
+import { isoDuration, videoUrl, type VideoDetail } from "@/lib/videos";
 
 // schema.org JSON-LD builders. Every value comes from lib/site.ts or lib/faq.ts.
 
@@ -27,7 +28,7 @@ export function clinicNode() {
     isAcceptingNewPatients: true,
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${clinic.address.line1}, ${clinic.address.street}`,
+      streetAddress: `${clinic.address.line1}, ${clinic.address.street}, ${clinic.address.area}`,
       addressLocality: clinic.address.city,
       addressRegion: clinic.address.region,
       addressCountry: clinic.address.country,
@@ -139,6 +140,76 @@ export function serviceGraph(s: Service, faqs: Faq[]) {
       },
       clinicNode(),
       faqNode(faqs, url),
+    ],
+  };
+}
+
+export function videoNode(v: VideoDetail) {
+  const url = `${SITE_URL}${videoUrl(v)}`;
+  return {
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    name: v.en,
+    alternateName: v.ur,
+    description: v.description,
+    thumbnailUrl: `${SITE_URL}/videos/${v.id}.webp`,
+    contentUrl: `${SITE_URL}/videos/${v.id}.mp4`,
+    uploadDate: v.uploadDate,
+    duration: isoDuration(v.seconds),
+    inLanguage: "ur",
+    transcript: v.transcript.map((l) => l.ur ?? l.roman).join(" "),
+    publisher: { "@id": ids.clinic },
+    isFamilyFriendly: true,
+  };
+}
+
+export function videoGraph(v: VideoDetail) {
+  const url = `${SITE_URL}${videoUrl(v)}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: v.en,
+        isPartOf: { "@id": ids.website },
+        inLanguage: "en-PK",
+        mainEntity: { "@id": `${url}#video` },
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Videos", item: `${SITE_URL}/videos` },
+            { "@type": "ListItem", position: 3, name: v.en, item: url },
+          ],
+        },
+      },
+      videoNode(v),
+      clinicNode(),
+    ],
+  };
+}
+
+/** Urdu home page: same clinic, Urdu WebPage. */
+export function urduGraph(title: string, description: string) {
+  const url = `${SITE_URL}/ur`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteNode(),
+      clinicNode(),
+      doctorNode(),
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        isPartOf: { "@id": ids.website },
+        about: { "@id": ids.clinic },
+        inLanguage: "ur-PK",
+      },
     ],
   };
 }
