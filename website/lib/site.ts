@@ -9,7 +9,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://almumtazph
 
 // Date the site content last changed (YYYY-MM-DD). Used for sitemap <lastmod>.
 // Bump it whenever page text, services or clinic details change.
-export const LAST_UPDATED = "2026-11-30";
+export const LAST_UPDATED = "2026-12-04";
 
 export const clinic = {
   name: "Al Mumtaz Physiotherapy Clinic",
@@ -48,6 +48,7 @@ export const clinic = {
 /** Short Urdu health-tip reels (also on TikTok, Instagram and Facebook). Web copies in public/videos. */
 export type Video = { id: string; en: string; ur: string };
 export const videos: Video[] = [
+  { id: "09-wrist-drop-exercises", en: "Wrist drop recovery exercises", ur: "رسٹ ڈراپ ریکوری ایکسرسائز" },
   { id: "08-bells-palsy-vs-ramsay-hunt", en: "Bell's palsy vs Ramsay Hunt syndrome", ur: "بیل پالسی یا ریمزے ہنٹ سنڈروم" },
   { id: "01-neck-pain-mobile", en: "Neck pain from mobile use", ur: "گردن کا درد" },
   { id: "02-back-pain-sitting", en: "Lower back pain from long sitting", ur: "کمر کا درد" },
